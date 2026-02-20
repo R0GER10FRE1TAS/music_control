@@ -1,7 +1,12 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#if _WIN32 || _WIN64		//Mudança que torna possivel o programa ser compilado em sistemas windows 10,
+#include <windows.h>		//pois o usleep() não funciona por si so em tal sistema operacional.
+#define usleep(us) Sleep((us) / 1000)
+#else
 #include <unistd.h>
+#endif
 #include <time.h>
 
 typedef struct Musica{
